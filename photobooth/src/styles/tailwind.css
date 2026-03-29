@@ -1,0 +1,107 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap');
+
+@layer base {
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 340 15% 20%;
+    --primary: 340 82% 76%;
+    --primary-foreground: 0 0% 100%;
+    --muted: 340 30% 96%;
+    --muted-foreground: 340 15% 55%;
+    --border: 340 25% 88%;
+    --accent: 340 70% 90%;
+    --rose: 340 82% 68%;
+    --pink-soft: 340 60% 97%;
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    background-color: hsl(340, 40%, 97%);
+    color: hsl(340, 15%, 20%);
+    height: 100%;
+    overflow: hidden;
+  }
+}
+
+@layer utilities {
+  .font-jakarta {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+  }
+
+  .scrollbar-thin {
+    scrollbar-width: thin;
+    scrollbar-color: hsl(340, 60%, 85%) transparent;
+  }
+
+  .scrollbar-thin::-webkit-scrollbar {
+    width: 4px;
+  }
+
+  .scrollbar-thin::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  .scrollbar-thin::-webkit-scrollbar-thumb {
+    background-color: hsl(340, 60%, 85%);
+    border-radius: 999px;
+  }
+
+  .filter-none { filter: none; }
+  .filter-grayscale { filter: grayscale(100%); }
+  .filter-sepia { filter: sepia(80%); }
+  .filter-warm { filter: saturate(130%) hue-rotate(-10deg) brightness(1.05); }
+  .filter-cool { filter: saturate(110%) hue-rotate(20deg) brightness(1.02); }
+  .filter-vintage { filter: sepia(40%) contrast(90%) brightness(95%) saturate(85%); }
+  .filter-fade { filter: brightness(110%) contrast(85%) saturate(80%); }
+  .filter-vivid { filter: saturate(160%) contrast(110%); }
+  .filter-soft { filter: brightness(105%) contrast(90%) blur(0.3px); }
+
+  .countdown-ring {
+    animation: countdown-pulse 1s ease-in-out infinite;
+  }
+
+  @keyframes countdown-pulse {
+    0%, 100% { transform: scale(1); opacity: 1; }
+    50% { transform: scale(1.08); opacity: 0.85; }
+  }
+
+  .flash-overlay {
+    animation: flash 0.35s ease-out forwards;
+  }
+
+  @keyframes flash {
+    0% { opacity: 0.9; }
+    100% { opacity: 0; }
+  }
+
+  .slot-captured {
+    animation: slot-pop 0.3s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+  }
+
+  @keyframes slot-pop {
+    0% { transform: scale(0.85); opacity: 0; }
+    100% { transform: scale(1); opacity: 1; }
+  }
+
+  .btn-primary {
+    @apply bg-rose-400 hover:bg-rose-500 active:scale-95 text-white font-semibold rounded-2xl transition-all duration-150 shadow-sm;
+  }
+
+  .btn-secondary {
+    @apply bg-pink-100 hover:bg-pink-200 active:scale-95 text-rose-500 font-semibold rounded-2xl transition-all duration-150;
+  }
+
+  .panel-card {
+    @apply bg-white rounded-3xl shadow-sm border border-pink-100;
+  }
+}
